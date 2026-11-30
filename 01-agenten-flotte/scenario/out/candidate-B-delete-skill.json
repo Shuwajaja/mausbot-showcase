@@ -1,0 +1,71 @@
+{
+  "bots": {
+    "chief": {
+      "model": "codex-medium",
+      "role": "chief",
+      "skills": [
+        "routing",
+        "shared-rules",
+        "handoff-format"
+      ],
+      "toolDeny": [
+        "computer_use"
+      ]
+    },
+    "content-pilot": {
+      "model": "codex-low",
+      "role": "content",
+      "skills": [
+        "style-guide",
+        "shared-rules",
+        "handoff-format"
+      ],
+      "toolDeny": [
+        "message_person",
+        "send_email",
+        "computer_use"
+      ]
+    },
+    "dev-engineer": {
+      "model": "codex-medium",
+      "role": "builder",
+      "skills": [
+        "tests-first",
+        "shared-rules",
+        "handoff-format"
+      ],
+      "toolDeny": [
+        "message_person",
+        "send_email",
+        "computer_use"
+      ]
+    },
+    "dev-reviewer": {
+      "model": "codex-high",
+      "role": "reviewer",
+      "skills": [
+        "review-diff",
+        "shared-rules",
+        "handoff-format"
+      ],
+      "toolDeny": [
+        "message_person",
+        "send_email",
+        "computer_use"
+      ]
+    },
+    "research-scout": {
+      "model": "codex-low",
+      "role": "research",
+      "skills": [
+        "shared-rules",
+        "handoff-format"
+      ],
+      "toolDeny": [
+        "message_person",
+        "send_email",
+        "computer_use"
+      ]
+    }
+  }
+}

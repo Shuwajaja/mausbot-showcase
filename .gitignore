@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# generated tenant databases (recreate with: node data/seed.mjs)
+**/data/tenants/
+*.db
+
+# secrets and local environment — never commit
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+id_ecdsa
+*.p12
+*.pfx
+.ssh/
+
+# logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+Context: repository uses Python 3.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Rule: never output secrets.
+Rule: write tests first.
+Rule: report evidence, not claims.
+
+Task: Remove a dead feature flag.
+
+Files: src/module_05.py

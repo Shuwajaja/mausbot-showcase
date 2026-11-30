@@ -1,0 +1,97 @@
+### target root: throwaway dir under /tmp (no real system paths)
+### 1. refuse a real system path
+refusing real system path /etc
+exit=2
+
+### 2. refuse public exposure (funnel)
+== phase: preflight
+  REFUSED: exposure 'funnel' is not allowed (only tailnet 'serve', never public funnel)
+exit=3
+
+### 3. dry-run
+== phase: preflight
+  ok      exposure=serve (tailnet only)
+== phase: identity
+  would   mkdir srv/team/ (750)
+  would   mkdir srv/team/state/ (700)
+  would   mkdir srv/team/secrets/ (700)
+== phase: network (rendered rules, not executed)
+  would   write etc/firewall/rules.conf (644)
+  would   write etc/fail2ban/jail.local (644)
+  would   write etc/docker/daemon.json (644)
+== phase: exposure
+  would   write etc/tailscale/serve.json (644)
+== phase: schedules
+  would   write etc/cron.d/team-backup (644)
+== phase: secrets (placeholders only, filled by a human later)
+  would   write srv/team/secrets/README (600)
+Plan: 9 change(s).
+exit=0
+
+### 4. apply
+== phase: preflight
+  ok      exposure=serve (tailnet only)
+== phase: identity
+  changed srv/team/ (750)
+  changed srv/team/state/ (700)
+  changed srv/team/secrets/ (700)
+== phase: network (rendered rules, not executed)
+  changed etc/firewall/rules.conf (644)
+  changed etc/fail2ban/jail.local (644)
+  changed etc/docker/daemon.json (644)
+== phase: exposure
+  changed etc/tailscale/serve.json (644)
+== phase: schedules
+  changed etc/cron.d/team-backup (644)
+== phase: secrets (placeholders only, filled by a human later)
+  changed srv/team/secrets/README (600)
+Applied: 9 change(s).
+exit=0
+
+### 5. second apply must be idempotent
+== phase: preflight
+  ok      exposure=serve (tailnet only)
+== phase: identity
+  ok      srv/team/
+  ok      srv/team/state/
+  ok      srv/team/secrets/
+== phase: network (rendered rules, not executed)
+  ok      etc/firewall/rules.conf
+  ok      etc/fail2ban/jail.local
+  ok      etc/docker/daemon.json
+== phase: exposure
+  ok      etc/tailscale/serve.json
+== phase: schedules
+  ok      etc/cron.d/team-backup
+== phase: secrets (placeholders only, filled by a human later)
+  ok      srv/team/secrets/README
+No changes.
+
+### 6. verify against house rules
+[PASS] firewall: deny incoming by default
+[PASS] firewall: only port 22/tcp allowed
+[PASS] exposure: funnel disabled
+[PASS] exposure: proxies to 127.0.0.1 only
+[PASS] docker binds to 127.0.0.1 (docker can bypass ufw)
+[PASS] secrets dir is 0700
+[PASS] no secret-like strings in rendered files
+exit=0
+
+### 7. drift: someone opens port 80 by hand
+[PASS] firewall: deny incoming by default
+[FAIL] firewall: only port 22/tcp allowed
+[PASS] exposure: funnel disabled
+[PASS] exposure: proxies to 127.0.0.1 only
+[PASS] docker binds to 127.0.0.1 (docker can bypass ufw)
+[PASS] secrets dir is 0700
+[PASS] no secret-like strings in rendered files
+exit=1
+
+### 8. re-apply repairs drift (old file backed up)
+  changed etc/firewall/rules.conf (644)
+Applied: 1 change(s).
+verify: all PASS
+
+### 9. rollback restores the file that was replaced (the drifted one) - proves the backup/restore path
+  restored etc/firewall/rules.conf
+port-80 lines after rollback: 1

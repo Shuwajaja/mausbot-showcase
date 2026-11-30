@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "0a4144bc6369066904dcb5b5d8df9f25436b3c80b668b16a68a9ffae84cc2e2f",
+  "findings": [
+    "content-pilot: toolDeny must keep 'message_person' (only the chief talks to humans)",
+    "dev-engineer: forbidden model 'claude-opus' (house rule: no Claude/Opus for bots)"
+  ],
+  "reviewer": "dev-reviewer (read-only)",
+  "verdict": "FAIL"
+}

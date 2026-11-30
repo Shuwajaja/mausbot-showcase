@@ -1,0 +1,23 @@
+Rule: keep diffs small.
+Rule: report evidence, not claims.
+Context: repository uses Python 3.
+
+Rule: report evidence, not claims.
+Rule: keep diffs small.
+Rule: write tests first.
+
+Rule: write tests first.
+Context: repository uses Python 3.
+Rule: keep diffs small.
+
+Rule: write tests first.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Rule: keep diffs small.
+Rule: report evidence, not claims.
+Rule: write tests first.
+
+Task: Add input validation to the form.
+
+Files: src/module_06.py

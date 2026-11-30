@@ -1,0 +1,14 @@
+test_apply_creates_and_verifies (__main__.FleetTests.test_apply_creates_and_verifies) ... ok
+test_backup_window_blocks (__main__.FleetTests.test_backup_window_blocks) ... ok
+test_bad_candidate_rejected_by_review (__main__.FleetTests.test_bad_candidate_rejected_by_review) ... ok
+test_busy_bot_blocks (__main__.FleetTests.test_busy_bot_blocks) ... ok
+test_cooldown (__main__.FleetTests.test_cooldown) ... ok
+test_delete_needs_matching_card (__main__.FleetTests.test_delete_needs_matching_card) ... ok
+test_fault_triggers_auto_rollback (__main__.FleetTests.test_fault_triggers_auto_rollback) ... ok
+test_lock_blocks (__main__.FleetTests.test_lock_blocks) ... ok
+test_review_bound_to_candidate (__main__.FleetTests.test_review_bound_to_candidate) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.831s
+
+OK

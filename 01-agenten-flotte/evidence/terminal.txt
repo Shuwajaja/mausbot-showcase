@@ -1,0 +1,139 @@
+fleetctl demo  (synthetic fleet, pinned clock)
+
+### 0. Live fleet sha256
+f22c0cc4bc14
+
+### 1. Candidate A adds 2 shared skills to all 5 bots: dry-run
+  + chief: skill handoff-format add
+  + chief: skill shared-rules add
+  + content-pilot: skill handoff-format add
+  + content-pilot: skill shared-rules add
+  + dev-engineer: skill handoff-format add
+  + dev-engineer: skill shared-rules add
+  + dev-reviewer: skill handoff-format add
+  + dev-reviewer: skill shared-rules add
+  + research-scout: skill handoff-format add
+  + research-scout: skill shared-rules add
+Plan: 10 to create, 0 to change, 23 unchanged, 0 to delete.
+
+### 2. Gate test: a bot is busy
+  [PASS] G1 goal.lock free: no other run holds the lock
+  [FAIL] G2 all bots idle: 4/5 idle, busy: dev-engineer
+  [PASS] G3 outside backup window: now 10:00, blocked 01:20-03:45
+  [PASS] G4 cooldown >= 20 min: no previous run
+GATES: BLOCKED
+exit=1
+
+### 3. Gate test: clock inside the nightly backup window (02:10)
+  [PASS] G1 goal.lock free: no other run holds the lock
+  [PASS] G2 all bots idle: 5/5 idle
+  [FAIL] G3 outside backup window: now 02:10, blocked 01:20-03:45
+  [PASS] G4 cooldown >= 20 min: no previous run
+GATES: BLOCKED
+exit=1
+
+### 4. Gate test: another run holds goal.lock
+  [FAIL] G1 goal.lock free: another run holds goal.lock
+  [PASS] G2 all bots idle: 5/5 idle
+  [PASS] G3 outside backup window: now 10:00, blocked 01:20-03:45
+  [PASS] G4 cooldown >= 20 min: no previous run
+GATES: BLOCKED
+exit=1
+== apply candidate-A-shared-skills.json ==
+REFUSED: goal.lock is held by another run
+exit=2
+
+### 5. Independent review rejects a bad candidate (Claude/Opus model, chat tool unlocked)
+REVIEW FAIL for candidate-BAD.json sha256=0a4144bc6369
+  finding: content-pilot: toolDeny must keep 'message_person' (only the chief talks to humans)
+  finding: dev-engineer: forbidden model 'claude-opus' (house rule: no Claude/Opus for bots)
+exit=1
+== apply candidate-BAD.json ==
+REFUSED: reviewer verdict is FAIL or bound to another candidate
+exit=4
+
+### 6. Review PASS for candidate A, gates, apply, verify
+REVIEW PASS for candidate-A-shared-skills.json sha256=0840cab2a111
+  [PASS] G1 goal.lock free: no other run holds the lock
+  [PASS] G2 all bots idle: 5/5 idle
+  [PASS] G3 outside backup window: now 10:00, blocked 01:20-03:45
+  [PASS] G4 cooldown >= 20 min: no previous run
+GATES: ALL PASS
+== apply candidate-A-shared-skills.json ==
+  + chief: skill handoff-format add
+  + chief: skill shared-rules add
+  + content-pilot: skill handoff-format add
+  + content-pilot: skill shared-rules add
+  + dev-engineer: skill handoff-format add
+  + dev-engineer: skill shared-rules add
+  + dev-reviewer: skill handoff-format add
+  + dev-reviewer: skill shared-rules add
+  + research-scout: skill handoff-format add
+  + research-scout: skill shared-rules add
+Plan: 10 to create, 0 to change, 23 unchanged, 0 to delete.
+Backup: backups/20261128T100000/fleet.json sha256=f22c0cc4bc14
+Applied: 10 created, 0 changed, 0 deleted.
+Verify (second dry-run):
+No changes.
+VERIFY OK
+exit=0
+
+### 7. Second dry-run right after apply
+No changes.
+
+### 8. Cooldown gate: 5 minutes later
+  [PASS] G1 goal.lock free: no other run holds the lock
+  [PASS] G2 all bots idle: 5/5 idle
+  [PASS] G3 outside backup window: now 10:05, blocked 01:20-03:45
+  [FAIL] G4 cooldown >= 20 min: last run 5 min ago
+GATES: BLOCKED
+exit=1
+
+### 9. Candidate B deletes a skill: hard rule -> approval card required
+REVIEW PASS for candidate-B-delete-skill.json sha256=a36107fa056d
+== apply candidate-B-delete-skill.json ==
+  - research-scout: skill web-research remove
+Plan: 0 to create, 0 to change, 32 unchanged, 1 to delete.
+REFUSED: hard rule needs an approval card bound to this exact candidate: deletes 1 item(s)
+exit=5
+
+### 9b. Card bound to a different candidate is rejected
+== apply candidate-B-delete-skill.json ==
+  - research-scout: skill web-research remove
+Plan: 0 to create, 0 to change, 32 unchanged, 1 to delete.
+REFUSED: hard rule needs an approval card bound to this exact candidate: deletes 1 item(s)
+exit=5
+
+### 9c. Card approved for exactly this candidate
+== apply candidate-B-delete-skill.json ==
+  - research-scout: skill web-research remove
+Plan: 0 to create, 0 to change, 32 unchanged, 1 to delete.
+Approval card OK (card-demo-2), bound to sha256=a36107fa056d
+Backup: backups/20261128T103000/fleet.json sha256=0840cab2a111
+Applied: 0 created, 0 changed, 1 deleted.
+Verify (second dry-run):
+No changes.
+VERIFY OK
+exit=0
+
+### 10. Manual rollback to the backup taken before step 9c
+Rollback: live a36107fa056d -> 0840cab2a111 (backup 20261128T103000)
+0840cab2a111
+
+### 11. Fault injection: write drops a skill -> verify fails -> automatic rollback
+== apply candidate-B-delete-skill.json ==
+  - research-scout: skill web-research remove
+Plan: 0 to create, 0 to change, 32 unchanged, 1 to delete.
+Approval card OK (card-demo-2), bound to sha256=a36107fa056d
+Backup: backups/20261128T110000/fleet.json sha256=0840cab2a111
+(fault injected: one skill dropped during write)
+Applied: 0 created, 0 changed, 1 deleted.
+Verify (second dry-run):
+  + chief: skill handoff-format add
+Plan: 1 to create, 0 to change, 31 unchanged, 0 to delete.
+VERIFY FAILED -> automatic rollback
+Rolled back to backups/20261128T110000, live sha256=0840cab2a111
+exit=6
+0840cab2a111
+
+### Done.

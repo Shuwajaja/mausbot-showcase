@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "origin": "baseline/isolated-codex-home/sessions/2026/11/28/rollout-2026-11-28T07-51-55-01a220ec-bc52-7202-9787-04807a8125f7.jsonl",
+    "exact": [],
+    "plugin": false,
+    "reconciled": true,
+    "requests": 1,
+    "cached": 0,
+    "seconds": 4.305063962936401,
+    "fold": false
+  },
+  "treatment": {
+    "origin": "treatment/isolated-codex-home/sessions/2026/11/28/rollout-2026-11-28T07-51-44-01a220ec-8f55-7630-9522-32dc7e6ea3d2.jsonl",
+    "exact": [
+      "659d359bea2f521e521fe988232e3902bc086baff7045cf123d2bcb1e0a4445d"
+    ],
+    "plugin": true,
+    "reconciled": true,
+    "requests": 1,
+    "cached": 0,
+    "seconds": 5.535413026809692,
+    "fold": true
+  },
+  "runner": "codex-cli 0.167.1",
+  "files": {
+    "arm.py": "1160ba237e6847af91a8a768631425f1bd7a4d415d0bb31c195f1a2c438d9586",
+    "navigation.py": "8af2443cb5c093dd5ef128f9d700fee8e4ffe681922a2c2ca9a56dd74935d029",
+    "budget.py": "20ee9f33b377cd8ae71ab4e95da05a5cc0a3d0ba11c6f967d44329e0515ceacd",
+    "calibrate.py": "34f36ea4c8e8d5b1278b088a6224b98cfe92d700ec880fa91b673da4f34244a8",
+    "bench_run.py": "0de3cd6738094da902183720813329b52ea24cddf18730e1fce743fd401d247d",
+    "evidence.py": "41905c84c39951c210057feba4e18bede0cfc8de296a3abcfc7fd7762c9c36de"
+  },
+  "order": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+  ]
+}

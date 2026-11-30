@@ -1,0 +1,23 @@
+Rule: keep diffs small.
+Rule: never output secrets.
+Rule: report evidence, not claims.
+
+Context: repository uses Python 3.
+Rule: report evidence, not claims.
+Rule: never output secrets.
+
+Rule: keep diffs small.
+Rule: write tests first.
+Rule: report evidence, not claims.
+
+Rule: report evidence, not claims.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Rule: never output secrets.
+Rule: keep diffs small.
+Rule: write tests first.
+
+Task: Log the retry count.
+
+Files: src/module_07.py

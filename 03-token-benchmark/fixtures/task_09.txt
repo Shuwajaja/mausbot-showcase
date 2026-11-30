@@ -1,0 +1,19 @@
+Context: repository uses Python 3.
+Rule: report evidence, not claims.
+Rule: write tests first.
+
+Rule: report evidence, not claims.
+Rule: keep diffs small.
+Rule: never output secrets.
+
+Rule: report evidence, not claims.
+Rule: keep diffs small.
+Rule: never output secrets.
+
+Context: repository uses Python 3.
+Rule: never output secrets.
+Rule: write tests first.
+
+Task: Cache the settings lookup.
+
+Files: src/module_09.py

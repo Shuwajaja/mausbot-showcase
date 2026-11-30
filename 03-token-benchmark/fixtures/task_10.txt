@@ -1,0 +1,11 @@
+Rule: write tests first.
+Rule: keep diffs small.
+Rule: never output secrets.
+
+Rule: write tests first.
+Rule: report evidence, not claims.
+Context: repository uses Python 3.
+
+Task: Document the CLI flags.
+
+Files: src/module_10.py

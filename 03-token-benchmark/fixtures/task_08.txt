@@ -1,0 +1,19 @@
+Context: repository uses Python 3.
+Rule: report evidence, not claims.
+Rule: keep diffs small.
+
+Rule: report evidence, not claims.
+Rule: never output secrets.
+Context: repository uses Python 3.
+
+Rule: keep diffs small.
+Rule: report evidence, not claims.
+Context: repository uses Python 3.
+
+Rule: never output secrets.
+Context: repository uses Python 3.
+Rule: keep diffs small.
+
+Task: Make the date format ISO 8601.
+
+Files: src/module_08.py

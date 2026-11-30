@@ -1,0 +1,50 @@
+### 1. Budget too small for 12 pairs -> hard stop -> NO-RESULT (same failure mode as the real pilot)
+PROXY RUN (not a model measurement) - pairs=12 budget=1200 reservation/request=120
+  pair 01 task_01.txt: baseline=104 treatment=53
+  pair 02 task_02.txt: baseline=60 treatment=53
+  pair 03 task_03.txt: baseline=128 treatment=53
+  pair 04 task_04.txt: baseline=82 treatment=54
+  pair 05 task_05.txt: baseline=59 treatment=52
+  pair 06 task_06.txt: baseline=123 treatment=54
+  pair 07 task_07.txt: baseline=122 treatment=50
+  pair 08 baseline : HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 08 task_08.txt: baseline=- treatment=46
+  pair 09 baseline : HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 09 treatment: HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 09 task_09.txt: baseline=- treatment=-
+  pair 10 treatment: HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 10 baseline : HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 10 task_10.txt: baseline=- treatment=-
+  pair 11 baseline : HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 11 treatment: HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 11 task_11.txt: baseline=- treatment=-
+  pair 12 treatment: HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 12 baseline : HARD STOP, not dispatched (used 1093 + reservation 120 > budget 1200)
+  pair 12 task_12.txt: baseline=- treatment=-
+tokens used (proxy): 1093 of 1200
+valid pairs: 7 of 12 attempted (required 12)
+RESULT: NO-RESULT (not enough valid pairs; no savings figure reported)
+
+### 2. Budget large enough -> all 12 pairs valid -> proxy result (toy pruner, NOT model tokens)
+PROXY RUN (not a model measurement) - pairs=12 budget=5000 reservation/request=120
+  pair 01 task_01.txt: baseline=104 treatment=53
+  pair 02 task_02.txt: baseline=60 treatment=53
+  pair 03 task_03.txt: baseline=128 treatment=53
+  pair 04 task_04.txt: baseline=82 treatment=54
+  pair 05 task_05.txt: baseline=59 treatment=52
+  pair 06 task_06.txt: baseline=123 treatment=54
+  pair 07 task_07.txt: baseline=122 treatment=50
+  pair 08 task_08.txt: baseline=110 treatment=46
+  pair 09 task_09.txt: baseline=105 treatment=52
+  pair 10 task_10.txt: baseline=57 treatment=51
+  pair 11 task_11.txt: baseline=128 treatment=51
+  pair 12 task_12.txt: baseline=60 treatment=37
+tokens used (proxy): 1744 of 5000
+valid pairs: 12 of 12 attempted (required 12)
+RESULT: median saved 52.0 tokens per pair (49.8 %), sign test p=0.0005
+
+### 3. Real TokenEconomizer ledger (run 20261128-0745-te-bench)
+valid pairs: 0 of 2 attempted (required 12)
+RESULT: NO-RESULT (not enough valid pairs; no savings figure reported)
+Official RESULT.md: NO-RESULT, 0 of 12 valid pairs, 218011 of 400000 tokens used.
+Per-arm cap 40000 was too low (arms used 41909, 60241, 42996, 44299). Injection proven (fixture sha 659d359bea2f521e521fe988232e3902bc086baff7045cf123d2bcb1e0a4445d). Savings unproven.

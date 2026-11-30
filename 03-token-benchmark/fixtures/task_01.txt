@@ -1,0 +1,19 @@
+Rule: write tests first.
+Rule: report evidence, not claims.
+Rule: keep diffs small.
+
+Rule: never output secrets.
+Context: repository uses Python 3.
+Rule: keep diffs small.
+
+Rule: never output secrets.
+Rule: keep diffs small.
+Rule: report evidence, not claims.
+
+Rule: never output secrets.
+Rule: write tests first.
+Context: repository uses Python 3.
+
+Task: Fix the off-by-one in pagination.
+
+Files: src/module_01.py

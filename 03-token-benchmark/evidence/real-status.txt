@@ -1,0 +1,14 @@
+TokenEconomizer real ledger  (28.11.2026, Europe/Berlin)
+
+### Official result (RESULT.md, run 20261128-0745-te-bench)
+NO-RESULT
+0 of 12 valid pairs. Only two pairs started; all four arms incomplete.
+Tokens used: 218,011 of 400,000 (includes calibration).
+Per-arm cap 40,000 was too low. Arms used 41,909 / 60,241 / 42,996 / 44,299 input tokens.
+Injection proven (fixture sha 659d359bea2f521e521fe988232e3902bc086baff7045cf123d2bcb1e0a4445d).
+Savings unproven. No savings figure reported.
+A proper run needs about 1.5 million tokens with an 80,000 per-arm cap, or a smaller protocol.
+
+### bench.py --ledger ledger/real.json --required 12
+valid pairs: 0 of 2 attempted (required 12)
+RESULT: NO-RESULT (not enough valid pairs; no savings figure reported)

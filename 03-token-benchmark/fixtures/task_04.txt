@@ -1,0 +1,15 @@
+Context: repository uses Python 3.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Rule: keep diffs small.
+Rule: write tests first.
+Rule: never output secrets.
+
+Context: repository uses Python 3.
+Rule: write tests first.
+Rule: report evidence, not claims.
+
+Task: Write a unit test for the parser.
+
+Files: src/module_04.py

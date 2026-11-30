@@ -1,0 +1,26 @@
+### seed (synthetic, deterministic)
+seeded demo-schreinerei, demo-pension
+
+### typecheck
+tsc: 0 errors
+
+### build
+✓ Compiled successfully in 465ms
+Route (app)
+├ ƒ /login/[tenant]
+└ ƒ /portal/[tenant]
+
+### start (127.0.0.1 only)
+server pid 339885 up
+
+### checks
+[PASS] own tenant sees its portal (Schreinerei Musterholz)
+[PASS] own tenant sees its own Vorgang numbers (MH-2026-...)
+[PASS] no rows of the other tenant leak (no BH-2026-...)
+[PASS] unapproved FAQ draft is never shown
+[PASS] cross-tenant URL with foreign session -> 403 page (HTTP 200), no data
+[PASS] no session -> 403 page (HTTP 200), no data
+[PASS] second tenant sees only its own data
+7/7 checks passed
+server stopped
+checks exit=0

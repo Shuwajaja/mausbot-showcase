@@ -1,0 +1,23 @@
+Rule: never output secrets.
+Context: repository uses Python 3.
+Rule: report evidence, not claims.
+
+Context: repository uses Python 3.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Context: repository uses Python 3.
+Rule: report evidence, not claims.
+Rule: never output secrets.
+
+Rule: write tests first.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Rule: write tests first.
+Rule: keep diffs small.
+Context: repository uses Python 3.
+
+Task: Rename the config key 'timeout'.
+
+Files: src/module_03.py

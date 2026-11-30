@@ -1,0 +1,11 @@
+Rule: write tests first.
+Context: repository uses Python 3.
+Rule: never output secrets.
+
+Rule: write tests first.
+Rule: never output secrets.
+Context: repository uses Python 3.
+
+Task: Split a long function in two.
+
+Files: src/module_12.py

@@ -1,0 +1,30 @@
+[
+  {
+    "pair": "TE-01",
+    "variant": "baseline",
+    "input": 41909,
+    "output": 97,
+    "complete": false
+  },
+  {
+    "pair": "TE-01",
+    "variant": "treatment",
+    "input": 60241,
+    "output": 95,
+    "complete": false
+  },
+  {
+    "pair": "TE-02",
+    "variant": "baseline",
+    "input": 42996,
+    "output": 89,
+    "complete": false
+  },
+  {
+    "pair": "TE-02",
+    "variant": "treatment",
+    "input": 44299,
+    "output": 91,
+    "complete": false
+  }
+]

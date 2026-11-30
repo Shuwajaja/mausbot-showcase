@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "result": "OK",
+    "valid_pairs": 12,
+    "required": 12,
+    "median_saved_tokens": 52.0,
+    "median_saved_pct": 49.8,
+    "sign_test_p": 0.0005,
+    "mode": "proxy",
+    "tokens_used": 1744,
+    "budget": 5000
+  },
+  "pairs": [
+    {
+      "task": "task_01.txt",
+      "baseline": {
+        "input": 104,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 53,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_02.txt",
+      "treatment": {
+        "input": 53,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 60,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_03.txt",
+      "baseline": {
+        "input": 128,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 53,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_04.txt",
+      "treatment": {
+        "input": 54,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 82,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_05.txt",
+      "baseline": {
+        "input": 59,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 52,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_06.txt",
+      "treatment": {
+        "input": 54,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 123,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_07.txt",
+      "baseline": {
+        "input": 122,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 50,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_08.txt",
+      "treatment": {
+        "input": 46,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 110,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_09.txt",
+      "baseline": {
+        "input": 105,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 52,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_10.txt",
+      "treatment": {
+        "input": 51,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 57,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_11.txt",
+      "baseline": {
+        "input": 128,
+        "output": 0,
+        "complete": true
+      },
+      "treatment": {
+        "input": 51,
+        "output": 0,
+        "complete": true
+      }
+    },
+    {
+      "task": "task_12.txt",
+      "treatment": {
+        "input": 37,
+        "output": 0,
+        "complete": true
+      },
+      "baseline": {
+        "input": 60,
+        "output": 0,
+        "complete": true
+      }
+    }
+  ]
+}

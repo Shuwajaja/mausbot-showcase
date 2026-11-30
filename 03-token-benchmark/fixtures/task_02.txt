@@ -1,0 +1,11 @@
+Rule: report evidence, not claims.
+Context: repository uses Python 3.
+Rule: never output secrets.
+
+Rule: write tests first.
+Rule: never output secrets.
+Rule: keep diffs small.
+
+Task: Add a CSV export to the report.
+
+Files: src/module_02.py

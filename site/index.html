@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vier lokale Demos von Christian Langner (Bewerbung als AI Engineer): Agenten-Flotte, Telefonagent-Portal, Token-Benchmark mit NO-RESULT, Installer-Prototyp.">
+  <title>MausBot Showcase · Christian Langner</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#projekte">Zum Inhalt</a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Bewerbungsprojekte · AI Engineer <span>Christian Langner</span></p>
+      <h1>Vier lokale Demos aus einem selbst betriebenen Agenten-Team</h1>
+      <p class="lede">Abgesicherte Änderungen an einer Bot-Flotte, ein nur-lesendes Kundenportal für einen Telefonagenten, ein Token-Benchmark mit ehrlichem NO-RESULT, und ein idempotenter Installer-Prototyp. Alles lokal, mit synthetischen Daten, ohne Deployment.</p>
+      <p class="meta">
+        <a href="mailto:shuwasmailbox@gmail.com">shuwasmailbox@gmail.com</a>
+        <span>Quellcode im Begleit-Repository <code>mausbot-showcase</code></span>
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Projekte">
+      <ul>
+        <li><a href="#flotte">01 Agenten-Flotte</a></li>
+        <li><a href="#portal">02 Telefonagent-Portal</a></li>
+        <li><a href="#benchmark">03 Token-Benchmark</a></li>
+        <li><a href="#installer">04 Installer</a></li>
+      </ul>
+    </nav>
+
+    <p class="note">Die Projekte liegen als lokales Git-Repository und als ZIP vor. Diese Seite braucht keinen Server: einfach <code>index.html</code> öffnen. Veröffentlicht ist noch nichts.</p>
+
+    <main id="projekte">
+
+      <article class="project" id="flotte">
+        <figure class="shot terminal">
+          <img src="assets/flotte.png" alt="Terminalmitschnitt: Review, Apply und Verify der Agenten-Flotte, Abschluss mit No changes und VERIFY OK">
+        </figure>
+        <div class="project-body">
+          <p class="project-kicker">Projekt 01</p>
+          <h2>Agenten-Flotte mit Sicherheitsgurt</h2>
+          <div class="badges">
+            <span class="badge mute">Python 3</span>
+            <span class="badge">Lauffähige Simulation</span>
+            <span class="badge mute">nicht das Produktiv-Tool</span>
+          </div>
+          <div class="cols">
+            <div>
+              <h3>Was es zeigt</h3>
+              <p>Eine in sich geschlossene Simulation der Konfigurations-Pipeline für ein Agenten-Team, an einer synthetischen 5-Bot-Flotte: Gates, unabhängiges Review, Dry-Run, Freigabekarte bei harten Regeln, Backup, Apply unter exklusivem Lock, Verify und Rollback.</p>
+              <p>Ein beschäftigter Bot, das Nachtfenster 01:20–03:45, ein gehaltener Lock oder die Abklingzeit blockieren den Lauf. Ein schlechter Kandidat (verbotenes Modell, entsperrtes Chat-Werkzeug) wird abgelehnt. Bei einem Schreibfehler rollt Verify automatisch zurück.</p>
+            </div>
+            <div>
+              <h3>Starten</h3>
+              <pre><code>cd 01-agenten-flotte
+./run_demo.sh
+python3 tests/test_fleetctl.py</code></pre>
+              <h3>Status</h3>
+              <p>Simulation des Musters, nicht das Produktiv-Werkzeug. Das echte Team nutzt OpenMausBot (Drittanbieter, Apache 2.0); diese Demo ruft es nicht auf. Nur Standardbibliothek, Platzhalter-Modelle, keine echten Hosts oder Secrets.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="portal">
+        <div class="pair">
+          <figure class="shot">
+            <img src="assets/portal.png" alt="Desktop-Ansicht des Kundenportals Schreinerei Musterholz mit synthetischen Rückrufen und Gesprächsliste">
+          </figure>
+          <figure class="shot">
+            <img src="assets/portal-mobil.png" alt="Mobile Ansicht desselben Portals">
+          </figure>
+        </div>
+        <div class="project-body">
+          <p class="project-kicker">Projekt 02</p>
+          <h2>Kundenportal für einen KI-Telefonagenten</h2>
+          <div class="badges">
+            <span class="badge mute">Next.js 16 · TypeScript</span>
+            <span class="badge mute">SQLite je Mandant</span>
+            <span class="badge">Lokale Demo, nicht deployed</span>
+          </div>
+          <div class="cols">
+            <div>
+              <h3>Was es zeigt</h3>
+              <p>Ein nur-lesendes Portal über synthetische Gesprächsdaten zweier fiktiver Mandanten. Zu sehen sind Rückrufe mit Vorgangsnummern, Kennzeichen „Nummer unbestätigt“ und „Übergabe an Mensch“, protokollierte abgelehnte Aktionen und ausschließlich freigegebene FAQ-Einträge. Ein unfreigegebener Entwurf erscheint nie.</p>
+              <p>Die Sitzung kommt nur aus einem Cookie; die Datenschicht öffnet ausschließlich die Datenbank dieses Mandanten, nur lesend. Telefonnummern nutzen die nicht existierende Vorwahl 000. Demo-Login ohne Passwort.</p>
+            </div>
+            <div>
+              <h3>Starten</h3>
+              <pre><code>cd 02-telefonagent-portal/portal
+npm install
+cd .. && ./run_demo.sh</code></pre>
+              <p>Läuft auf <code>127.0.0.1:3123</code>. Sieben Checks inkl. Mandanten-Isolation.</p>
+              <h3>Status</h3>
+              <p>Der 403-Hinweis wird als Seite mit HTTP-Status 200 gerendert; die Isolation sitzt in der Datenschicht. Kein Sprach- oder Telefonteil in diesem Projekt. Kein Supabase, kein AWS, nichts deployed.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="benchmark">
+        <figure class="shot terminal">
+          <img src="assets/benchmark.png" alt="Terminalmitschnitt des echten Ledgers: RESULT NO-RESULT, 0 von 12 gültigen Paaren, Einsparungen unbewiesen">
+        </figure>
+        <div class="project-body">
+          <p class="project-kicker">Projekt 03</p>
+          <h2>Gepaarter Token-Benchmark</h2>
+          <div class="badges">
+            <span class="badge mute">Python 3</span>
+            <span class="badge warn">Offizielles Ergebnis: NO-RESULT</span>
+          </div>
+          <div class="cols">
+            <div>
+              <h3>Was es zeigt</h3>
+              <p>Die Methode hinter einem TokenEconomizer-Vergleich: gepaarte A/B-Läufe mit wechselnder Reihenfolge, Reservierung vor dem Dispatch, harter Stopp am Budget. Ein Paar zählt nur, wenn beide Hälften fertig werden. Liegen weniger gültige Paare vor als gefordert, ist das Ergebnis NO-RESULT — ohne Sparzahl.</p>
+              <p>Der mitgelieferte Runner ist ein lokaler Proxy (4 Zeichen ≈ 1 Token) über 12 synthetische Prompts. Diese Proxy-Zahlen sagen nichts über echte Token-Ersparnis aus.</p>
+            </div>
+            <div>
+              <h3>Starten</h3>
+              <pre><code>cd 03-token-benchmark
+./run_demo.sh</code></pre>
+              <h3>Status am 28.11.2026 (Europe/Berlin)</h3>
+              <div class="status-block">
+                <p><strong>NO-RESULT.</strong> Einsparungen unbewiesen, keine Sparzahl.</p>
+                <ul class="facts">
+                  <li>Gültige Paare: 0 von 12 (nur zwei Paare gestartet, alle vier Arme unvollständig)</li>
+                  <li>Verbrauch: 218.011 von 400.000 Token inkl. Kalibrierung</li>
+                  <li>Ursache: Obergrenze 40.000 Token je Arm war zu niedrig (41.909 / 60.241 / 42.996 / 44.299)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="installer">
+        <figure class="shot terminal">
+          <img src="assets/installer.png" alt="Terminalmitschnitt des Installers: Dry-Run, Apply, Idempotenz, Verify, Drift und Rollback">
+        </figure>
+        <div class="project-body">
+          <p class="project-kicker">Projekt 04 · Bonus</p>
+          <h2>Idempotenter Host-Installer</h2>
+          <div class="badges">
+            <span class="badge mute">Bash</span>
+            <span class="badge">Prototyp in einem Wegwerf-Verzeichnis</span>
+          </div>
+          <div class="cols">
+            <div>
+              <h3>Was es zeigt</h3>
+              <p>Rendert den Sollzustand eines Agenten-Team-Hosts in ein temporäres Verzeichnis: Firewall mit Deny-by-Default und nur 22/tcp, fail2ban, Docker an 127.0.0.1, nur Tailnet-Freigabe (ein öffentlicher Funnel wird verweigert), Backup-Cron, Secrets-Verzeichnis 0700.</p>
+              <p>Keine ufw-, Tailscale- oder systemd-Aufrufe und keine echten Systempfade. Ein zweiter Lauf muss „No changes“ liefern. Drift wird erkannt und repariert; Rollback spielt das Backup zurück.</p>
+            </div>
+            <div>
+              <h3>Starten</h3>
+              <pre><code>cd 04-installer-bonus
+./run_demo.sh</code></pre>
+              <h3>Status</h3>
+              <p>Nur ein Prototyp. Er hat keinen echten Host und keine VM konfiguriert.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      <p>Christian Langner · Kontakt: <a href="mailto:shuwasmailbox@gmail.com">shuwasmailbox@gmail.com</a>. Keine Telefonnummer auf dieser Seite. MIT-Lizenz im Repository. Inhalt beschreibt nur, was in den Demos liegt.</p>
+    </footer>
+  </div>
+</body>
+</html>
